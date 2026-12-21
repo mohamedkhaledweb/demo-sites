@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سُلّم — متجر إلكتروني (نموذج)</title>
+<style>
+  :root{
+    --bg:#fbfbfd; --panel:#fff; --line:#e8e8ef; --txt:#191c2b; --muted:#71778c;
+    --brand:#6c4cf1; --brand-d:#5638d6; --ok:#0ca678;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.65}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+  .bar{display:flex;align-items:center;gap:18px;height:72px}
+  .logo{font-weight:800;font-size:20px;color:var(--brand)}
+  .logo span{font-weight:400;font-size:12.5px;color:var(--muted);display:block;line-height:1}
+  .search{flex:1;display:flex;align-items:center;gap:9px;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:10px 14px;color:var(--muted);font-size:14px}
+  .search input{border:0;background:transparent;outline:none;font-family:inherit;font-size:14px;color:var(--txt);width:100%}
+  .cart{
+    display:flex;align-items:center;gap:9px;background:var(--brand);color:#fff;border:0;border-radius:11px;
+    padding:11px 18px;font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer
+  }
+  .cart:hover{background:var(--brand-d)}
+  .count{background:#fff;color:var(--brand);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12.5px;font-weight:800}
+  .hero{background:linear-gradient(120deg,#6c4cf1,#8f6bff 55%,#39b7a5);color:#fff;border-radius:20px;padding:44px;margin:28px 0 34px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+  .hero h1{font-size:clamp(24px,3.4vw,34px);line-height:1.3;font-weight:800;margin-bottom:10px}
+  .hero p{opacity:.92;font-size:15.5px;max-width:440px}
+  .hero .btn{background:#fff;color:var(--brand);border:0;border-radius:11px;padding:13px 24px;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer;white-space:nowrap}
+  .toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+  h2{font-size:21px;font-weight:800}
+  .filters{display:flex;gap:9px;flex-wrap:wrap}
+  .filters button{
+    background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-family:inherit;
+    font-size:13.5px;color:var(--muted);cursor:pointer;transition:all .15s
+  }
+  .filters button:hover{border-color:var(--brand);color:var(--brand)}
+  .filters button.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;padding-bottom:40px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 18px 34px -22px rgba(25,28,43,.5)}
+  .thumb{height:150px;display:grid;place-items:center;font-size:52px;background:#f2f0ff}
+  .thumb.t2{background:#eafaf5} .thumb.t3{background:#fff5e6} .thumb.t4{background:#ffeef2}
+  .body{padding:16px 17px 18px;display:flex;flex-direction:column;gap:7px;flex:1}
+  .cat{font-size:12px;color:var(--brand);font-weight:700}
+  .name{font-size:15.5px;font-weight:700;line-height:1.4}
+  .desc{font-size:13px;color:var(--muted);flex:1}
+  .row{display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:10px}
+  .price{font-weight:800;font-size:16px}
+  .add{background:#f1eefe;color:var(--brand);border:0;border-radius:9px;padding:9px 15px;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;transition:background .15s}
+  .add:hover{background:var(--brand);color:#fff}
+  .add:disabled{background:#f2f2f6;color:#a6a9b8;cursor:not-allowed}
+  .toast{
+    position:fixed;bottom:26px;inset-inline-start:26px;background:#191c2b;color:#fff;padding:13px 22px;border-radius:12px;
+    font-size:14px;font-weight:600;opacity:0;transform:translateY(16px);transition:all .25s;pointer-events:none;z-index:40
+  }
+  .toast.show{opacity:1;transform:translateY(0)}
+  footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  @media(max-width:700px){
+    .search{display:none}
+    .hero{padding:28px;border-radius:16px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="logo">سُلّم<span>متجر إلكتروني</span></div>
+    <div class="search">
+      <span>🔍</span>
+      <input type="text" placeholder="دوّر على منتج…" id="q">
+    </div>
+    <button class="cart" id="cartBtn">🛒 السلة <span class="count" id="count">٠</span></button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>عروض الأسبوع<br>خصم لحد ٣٠٪</h1>
+      <p>منتجات مختارة للبيت والمكتب، توصيل مجاني للطلبات فوق ٥٠٠ جنيه.</p>
+    </div>
+    <button class="btn" onclick="document.getElementById('grid').scrollIntoView({behavior:'smooth'})">اتفرج على العروض</button>
+  </div>
+
+  <div class="toolbar">
+    <h2>كل المنتجات</h2>
+    <div class="filters" id="filters">
+      <button class="on" data-cat="all">الكل</button>
+      <button data-cat="home">البيت</button>
+      <button data-cat="tech">إلكترونيات</button>
+      <button data-cat="desk">مكتب</button>
+    </div>
+  </div>
+
+  <div class="grid" id="grid">
+    <div class="card" data-cat="home" data-name="كوب سيراميك">
+      <div class="thumb">☕</div>
+      <div class="body">
+        <div class="cat">البيت</div>
+        <div class="name">كوب سيراميك</div>
+        <div class="desc">كوب ٣٥٠ مل، آمن في الميكروويف.</div>
+        <div class="row"><span class="price">١٢٠ ج</span><button class="add">أضف للسلة</button></div>
+      </div>
+    </div>
+
+    <div class="card" data-cat="tech" data-name="سماعة بلوتوث">
+      <div class="thumb t2">🎧</div>
+      <div class="body">
+        <div class="cat">إلكترونيات</div>
+        <div class="name">سماعة بلوتوث</div>
+        <div class="desc">بطارية ٢٤ ساعة، عزل للضوضاء.</div>
+        <div class="row"><span class="price">٨٩٠ ج</span><button class="add">أضف للسلة</button></div>
+      </div>
+    </div>
+
+    <div class="card" data-cat="desk" data-name="لمبة مكتب">
+      <div class="thumb t3">💡</div>
+      <div class="body">
+        <div class="cat">مكتب</div>
+        <div class="name">لمبة مكتب LED</div>
+        <div class="desc">ثلاث درجات إضاءة، ذراع قابل للطي.</div>
+        <div class="row"><span class="price">٢٤٠ ج</span><button class="add">أضف للسلة</button></div>
+      </div>
+    </div>
+
+    <div class="card" data-cat="tech" data-name="شاحن سريع">
+      <div class="thumb t4">🔌</div>
+      <div class="body">
+        <div class="cat">إلكترونيات</div>
+        <div class="name">شاحن سريع ٣٠ وات</div>
+        <div class="desc">منفذ USB-C، حجم صغير للسفر.</div>
+        <div class="row"><span class="price">٣١٠ ج</span><button class="add">أضف للسلة</button></div>
+      </div>
+    </div>
+
+    <div class="card" data-cat="home" data-name="سجادة صغيرة">
+      <div class="thumb">🧶</div>
+      <div class="body">
+        <div class="cat">البيت</div>
+        <div class="name">سجادة صغيرة</div>
+        <div class="desc">قطن ١٠٠٪، ٨٠×١٢٠ سم.</div>
+        <div class="row"><span class="price">٤٥٠ ج</span><button class="add">أضف للسلة</button></div>
+      </div>
+    </div>
+
+    <div class="card" data-cat="desk" data-name="حامل لابتوب">
+      <div class="thumb t2">💻</div>
+      <div class="body">
+        <div class="cat">مكتب</div>
+        <div class="name">حامل لابتوب ألومنيوم</div>
+        <div class="desc">قابل للتعديل، مناسب لكل المقاسات.</div>
+        <div class="row"><span class="price">٣٦٠ ج</span><button class="add">أضف للسلة</button></div>
+      </div>
+    </div>
+
+    <div class="card" data-cat="home" data-name="مبخرة خشب">
+      <div class="thumb t3">🕯️</div>
+      <div class="body">
+        <div class="cat">البيت</div>
+        <div class="name">مبخرة خشب</div>
+        <div class="desc">خشب زان، تصميم بسيط.</div>
+        <div class="row"><span class="price">١٩٥ ج</span><button class="add">أضف للسلة</button></div>
+      </div>
+    </div>
+
+    <div class="card" data-cat="tech" data-name="ماوس لاسلكي">
+      <div class="thumb t4">🖱️</div>
+      <div class="body">
+        <div class="cat">إلكترونيات</div>
+        <div class="name">ماوس لاسلكي</div>
+        <div class="desc">صامت، بطارية تدوم ١٢ شهر.</div>
+        <div class="row"><span class="price">٢٧٠ ج</span><button class="add">أضف للسلة</button></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>سُلّم — نموذج متجر إلكتروني</span>
+    <span>مبني بـ HTML / CSS / JavaScript</span>
+  </footer>
+</div>
+
+<div class="toast" id="toast">تمت الإضافة للسلة</div>
+
+<script>
+  var count = 0;
+  var countEl = document.getElementById('count');
+  var toast = document.getElementById('toast');
+  var timer;
+
+  function ar(n) { return n.toLocaleString('ar-EG'); }
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(function () { toast.classList.remove('show'); }, 2000);
+  }
+
+  document.querySelectorAll('.add').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      count++;
+      countEl.textContent = ar(count);
+      var name = btn.closest('.card').getAttribute('data-name');
+      showToast('تمت إضافة «' + name + '» للسلة');
+    });
+  });
+
+  document.getElementById('cartBtn').addEventListener('click', function () {
+    showToast(count === 0 ? 'السلة فاضية' : 'في السلة ' + ar(count) + ' منتج (نموذج تجريبي)');
+  });
+
+  var filters = document.getElementById('filters');
+  filters.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    filters.querySelectorAll('button').forEach(function (x) { x.classList.remove('on'); });
+    b.classList.add('on');
+    var cat = b.getAttribute('data-cat');
+    document.querySelectorAll('.card').forEach(function (c) {
+      c.style.display = (cat === 'all' || c.getAttribute('data-cat') === cat) ? 'flex' : 'none';
+    });
+  });
+
+  document.getElementById('q').addEventListener('input', function (e) {
+    var v = e.target.value.trim();
+    document.querySelectorAll('.card').forEach(function (c) {
+      var name = c.getAttribute('data-name') || '';
+      c.style.display = name.indexOf(v) !== -1 ? 'flex' : 'none';
+    });
+  });
+</script>
+</body>
+</html>

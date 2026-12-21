@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة المبيعات — نموذج</title>
+<style>
+  :root{
+    --bg:#f5f7fb; --panel:#ffffff; --line:#e4e8f0; --txt:#16203a;
+    --muted:#6b7794; --brand:#3b6ef6; --green:#12b886; --amber:#f59f00; --red:#f03e3e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6}
+  .app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+  aside{background:#101a33;color:#c9d3ea;padding:26px 18px;display:flex;flex-direction:column;gap:8px}
+  .brand{color:#fff;font-weight:800;font-size:19px;margin-bottom:22px;display:flex;align-items:center;gap:10px}
+  .brand i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#3b6ef6,#12b886);display:inline-block}
+  aside a{color:#a9b6d4;text-decoration:none;font-size:14.5px;padding:11px 13px;border-radius:9px;display:flex;align-items:center;gap:10px;transition:background .15s,color .15s}
+  aside a:hover{background:rgba(255,255,255,.06);color:#fff}
+  aside a.active{background:rgba(59,110,246,.18);color:#fff;font-weight:600}
+  aside .foot{margin-top:auto;font-size:12.5px;color:#6f7d9e;border-top:1px solid rgba(255,255,255,.08);padding-top:16px}
+  main{padding:26px 30px 40px;overflow:hidden}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+  h1{font-size:23px;font-weight:800}
+  .top p{color:var(--muted);font-size:14px}
+  .chip{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-size:13.5px;color:var(--muted)}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:22px}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .kpi .label{color:var(--muted);font-size:13.5px;margin-bottom:8px}
+  .kpi .val{font-size:26px;font-weight:800;letter-spacing:-.5px}
+  .kpi .delta{font-size:13px;margin-top:8px;font-weight:600}
+  .up{color:var(--green)} .down{color:var(--red)}
+  .panels{display:grid;grid-template-columns:1.6fr 1fr;gap:18px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .panel h2{font-size:16.5px;margin-bottom:4px}
+  .panel .sub{color:var(--muted);font-size:13px;margin-bottom:22px}
+  .chart{display:flex;align-items:flex-end;gap:14px;height:220px;padding-top:10px;border-bottom:1px solid var(--line)}
+  .bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:9px;height:100%;justify-content:flex-end}
+  .bar .fill{width:100%;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#6f96ff,#3b6ef6);transition:height .8s cubic-bezier(.2,.8,.2,1);position:relative}
+  .bar .fill.alt{background:linear-gradient(180deg,#4ad9b0,#12b886)}
+  .bar .cap{font-size:12px;color:var(--muted)}
+  .bar:hover .fill{filter:brightness(1.08)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:right;color:var(--muted);font-weight:600;font-size:12.5px;padding:10px 8px;border-bottom:1px solid var(--line)}
+  td{padding:13px 8px;border-bottom:1px solid #f0f3f9}
+  tr:last-child td{border-bottom:0}
+  .badge{font-size:12px;padding:3px 10px;border-radius:999px;font-weight:600}
+  .b-green{background:rgba(18,184,134,.12);color:#0b8f68}
+  .b-amber{background:rgba(245,159,0,.14);color:#a86b00}
+  .b-red{background:rgba(240,62,62,.12);color:#c92a2a}
+  .prod{display:flex;align-items:center;gap:10px}
+  .dot{width:26px;height:26px;border-radius:8px;background:#eef2fb;display:grid;place-items:center;font-size:14px}
+  .legend{display:flex;gap:18px;font-size:12.5px;color:var(--muted);margin-top:16px}
+  .legend span{display:flex;align-items:center;gap:7px}
+  .sw{width:10px;height:10px;border-radius:3px;display:inline-block}
+  @media(max-width:900px){
+    .app{grid-template-columns:1fr}
+    aside{flex-direction:row;overflow-x:auto;padding:14px;align-items:center}
+    aside .brand{margin:0 0 0 8px}
+    aside a{white-space:nowrap;padding:9px 11px}
+    aside .foot{display:none}
+    main{padding:20px 16px 34px}
+    .panels{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><i></i> لوحة المبيعات</div>
+    <a href="#" class="active">نظرة عامة</a>
+    <a href="#">الطلبات</a>
+    <a href="#">المنتجات</a>
+    <a href="#">العملاء</a>
+    <a href="#">التقارير</a>
+    <div class="foot">نموذج تجريبي<br>بيانات وهمية للعرض</div>
+  </aside>
+
+  <main>
+    <div class="top">
+      <div>
+        <h1>نظرة عامة</h1>
+        <p>آخر تحديث: اليوم ١١:٠٠ ص</p>
+      </div>
+      <div class="chip">آخر ٧ أيام ▾</div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi">
+        <div class="label">إجمالي المبيعات</div>
+        <div class="val">٤٨٬٩٢٠ ج</div>
+        <div class="delta up">▲ ١٢٫٤٪ عن الأسبوع اللي فات</div>
+      </div>
+      <div class="kpi">
+        <div class="label">عدد الطلبات</div>
+        <div class="val">٣٤٦</div>
+        <div class="delta up">▲ ٨٫١٪</div>
+      </div>
+      <div class="kpi">
+        <div class="label">متوسط قيمة الطلب</div>
+        <div class="val">١٤١ ج</div>
+        <div class="delta down">▼ ٢٫٣٪</div>
+      </div>
+      <div class="kpi">
+        <div class="label">معدل الإرجاع</div>
+        <div class="val">١٫٨٪</div>
+        <div class="delta up">▲ تحسّن ٠٫٤٪</div>
+      </div>
+    </div>
+
+    <div class="panels">
+      <div class="panel">
+        <h2>المبيعات خلال الأسبوع</h2>
+        <div class="sub">بالجنيه المصري</div>
+        <div class="chart" id="chart">
+          <div class="bar"><div class="fill" data-h="52"></div><span class="cap">السبت</span></div>
+          <div class="bar"><div class="fill" data-h="68"></div><span class="cap">الحد</span></div>
+          <div class="bar"><div class="fill" data-h="45"></div><span class="cap">الاتنين</span></div>
+          <div class="bar"><div class="fill" data-h="74"></div><span class="cap">التلات</span></div>
+          <div class="bar"><div class="fill alt" data-h="92"></div><span class="cap">الأربع</span></div>
+          <div class="bar"><div class="fill" data-h="61"></div><span class="cap">الخميس</span></div>
+          <div class="bar"><div class="fill" data-h="83"></div><span class="cap">الجمعة</span></div>
+        </div>
+        <div class="legend">
+          <span><i class="sw" style="background:#3b6ef6"></i> أيام عادية</span>
+          <span><i class="sw" style="background:#12b886"></i> أعلى يوم</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>أفضل المنتجات</h2>
+        <div class="sub">الأكثر مبيعاً هذا الأسبوع</div>
+        <table>
+          <thead><tr><th>المنتج</th><th>الطلبات</th><th>الحالة</th></tr></thead>
+          <tbody>
+            <tr><td><div class="prod"><span class="dot">☕</span> إثيوبيا سيدامو</div></td><td>٩٨</td><td><span class="badge b-green">متوفر</span></td></tr>
+            <tr><td><div class="prod"><span class="dot">🍫</span> كولومبيا هويلا</div></td><td>٧٤</td><td><span class="badge b-green">متوفر</span></td></tr>
+            <tr><td><div class="prod"><span class="dot">🔥</span> خلطة المحمصة</div></td><td>٦١</td><td><span class="badge b-amber">كمية قليلة</span></td></tr>
+            <tr><td><div class="prod"><span class="dot">🫖</span> برازيل سانتوس</div></td><td>٣٣</td><td><span class="badge b-red">خلص</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+  window.addEventListener('load', function () {
+    document.querySelectorAll('.fill').forEach(function (el, i) {
+      var h = el.getAttribute('data-h');
+      el.style.height = '0%';
+      setTimeout(function () { el.style.height = h + '%'; }, 120 + i * 70);
+    });
+  });
+</script>
+</body>
+</html>
