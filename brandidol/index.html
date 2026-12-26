@@ -105,14 +105,36 @@ h2{font-size:clamp(26px,4.6vw,44px);font-weight:900;letter-spacing:-.01em}
 .foot__copy{border-top:1px solid var(--line);margin-top:12px;padding-top:12px;font-size:11px;color:#5f5f5f}
 
 .btn--wa:before{content:"";width:15px;height:15px;flex:0 0 auto;background:currentColor;-webkit-mask:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm4.52 12.15c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.02 2.56c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm4.52 12.15c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07s.89 2.4 1.02 2.56c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* prices */
+.prices{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:clamp(22px,4vw,34px)}
+.pgroup{background:#0d0d0d}
+.pgroup__h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:15px 18px;border-bottom:1px solid var(--line);background:#111}
+.pgroup__h b{font-size:16px;font-weight:700}
+.pgroup__h span{font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--accent);text-transform:uppercase;white-space:nowrap}
+.prow{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;padding:11px 18px;border-bottom:1px solid #191919;font-size:13.5px}
+.prow:last-child{border-bottom:0}
+.prow .n{color:#e6e6e6;line-height:1.5}
+.prow .meta{display:block;font-family:var(--mono);font-size:10.5px;color:#6d6d6d;letter-spacing:.1em;margin-top:3px}
+.prow b{font-family:var(--mono);font-size:14px;color:var(--accent);white-space:nowrap;font-weight:500;direction:ltr}
+.prow b small{font-family:var(--sans);font-size:10px;color:#7a7a7a;letter-spacing:.14em;margin-left:7px}
+.prices__note{margin-top:16px;color:#6f6f6f;font-size:12px;line-height:1.8}
+.prices__note a{color:var(--accent);border-bottom:1px solid #c8b28a55}
 @media(min-width:860px){
   .hero__grid{grid-template-columns:1.05fr .95fr}
   .look{grid-template-columns:repeat(4,1fr)}
+  .prices{grid-template-columns:1fr 1fr}
   .info{grid-template-columns:repeat(3,1fr)}
   .cta__in{grid-template-columns:1fr auto}
   .foot__in{grid-template-columns:1.4fr 1fr 1fr}
 }
-@media(max-width:640px){.nav{display:none}}
+@media(max-width:640px){
+  .nav{display:none}
+  .head__in{height:64px;gap:10px}
+  .logo b{font-size:18px;letter-spacing:.1em;white-space:nowrap}
+  .logo span{font-size:8.5px;letter-spacing:.2em}
+  .head .btn{padding:10px 13px;font-size:11px;white-space:nowrap}
+}
 </style>
 </head>
 <body>
@@ -121,6 +143,7 @@ h2{font-size:clamp(26px,4.6vw,44px);font-weight:900;letter-spacing:-.01em}
   <div class="wrap head__in">
     <a class="logo" href="#top"><b>BRAND IDOL</b><span>MENS FASHION</span></a>
     <nav class="nav">
+      <a href="#shop">الأسعار</a>
       <a href="#look">اللوك بوك</a>
       <a href="#ess">الأساسيات</a>
       <a href="#info">الطلب</a>
@@ -155,6 +178,17 @@ h2{font-size:clamp(26px,4.6vw,44px);font-weight:900;letter-spacing:-.01em}
     </div>
   </div>
 
+
+  <section class="sec" id="shop">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2>الأسعار</h2>
+        <p>49 قطعة بأسعارها المعلنة على موقع البراند — من 380 لـ 1650 جنيه، والمقاسات المتاحة تحت كل قطعة.</p>
+      </div>
+      <div class="prices"><div class="pgroup"><div class="pgroup__h"><b>تيشيرت وبولو</b><span>T-SHIRT & POLO · 18</span></div><div class="prow"><span class="n">Ribbed Henley Shirt - Grey<small class="meta">M · L · XL · 2XL</small></span><b>680<small>EGP</small></b></div><div class="prow"><span class="n">Ribbed Henley Shirt - Black<small class="meta">M · L · XL · 2XL</small></span><b>680<small>EGP</small></b></div><div class="prow"><span class="n">Ribbed Henley Shirt - Off-white<small class="meta">M · L · XL · 2XL</small></span><b>580<small>EGP</small></b></div><div class="prow"><span class="n">Ribbed Henley Shirt - Brown<small class="meta">M · L · XL · 2XL</small></span><b>580<small>EGP</small></b></div><div class="prow"><span class="n">Ribbed Tank Top - Grey<small class="meta">M · L · XL · 2XL</small></span><b>380<small>EGP</small></b></div><div class="prow"><span class="n">Ribbed Tank Top - Black<small class="meta">M · L · XL · 2XL</small></span><b>380<small>EGP</small></b></div><div class="prow"><span class="n">Vertical Ribbed Knit T-Shirt - Black<small class="meta">M · L · XL · 2XL</small></span><b>650<small>EGP</small></b></div><div class="prow"><span class="n">Vertical Ribbed Knit T-Shirt - Navy<small class="meta">M · L · XL · 2XL</small></span><b>650<small>EGP</small></b></div><div class="prow"><span class="n">Vertical Ribbed Knit T-Shirt - Brown<small class="meta">M · L · XL · 2XL</small></span><b>650<small>EGP</small></b></div><div class="prow"><span class="n">Vertical Ribbed Knit T-Shirt - White<small class="meta">2XL · M · L · XL</small></span><b>650<small>EGP</small></b></div><div class="prow"><span class="n">Vertical Ribbed Knit T-Shirt - Burgandy<small class="meta">M · L · XL · 2XL</small></span><b>650<small>EGP</small></b></div><div class="prow"><span class="n">Vertical Ribbed Knit T-Shirt - Beige<small class="meta">M · L · XL · 2XL</small></span><b>650<small>EGP</small></b></div><div class="prow"><span class="n">Knit Zip Polo Shirt - Black<small class="meta">M · L · XL · 2XL</small></span><b>850<small>EGP</small></b></div><div class="prow"><span class="n">Knit Zip Polo Shirt - Navy<small class="meta">M · L · XL · 2XL</small></span><b>850<small>EGP</small></b></div><div class="prow"><span class="n">Knit Zip Polo Shirt - White<small class="meta">M · L · XL · 2XL</small></span><b>850<small>EGP</small></b></div><div class="prow"><span class="n">Ribbed Knit T-Shirt - Black<small class="meta">M · L · XL · 2XL</small></span><b>650<small>EGP</small></b></div><div class="prow"><span class="n">Premium Ribbed Polo - Navy<small class="meta">M · L · XL · 2XL</small></span><b>1150<small>EGP</small></b></div><div class="prow"><span class="n">Ribbed Knit T-Shirt - Navy<small class="meta">M · L · XL · 2XL</small></span><b>650<small>EGP</small></b></div></div><div class="pgroup"><div class="pgroup__h"><b>قمصان</b><span>SHIRT · 3</span></div><div class="prow"><span class="n">Oxford Shirt - Green<small class="meta">M · L · XL · 2XL</small></span><b>950<small>EGP</small></b></div><div class="prow"><span class="n">Striped Oxford Shirt - Light Blue<small class="meta">M · L · XL · 2XL</small></span><b>950<small>EGP</small></b></div><div class="prow"><span class="n">Oxford Shirt - Burgundy<small class="meta">M · L · XL · 2XL</small></span><b>950<small>EGP</small></b></div></div><div class="pgroup"><div class="pgroup__h"><b>بلوفر وتريكو</b><span>KNITWEAR · 7</span></div><div class="prow"><span class="n">Quarter Zip Knit Pullover - Beige<small class="meta">M · L · XL · 2XL</small></span><b>1250<small>EGP</small></b></div><div class="prow"><span class="n">Quarter Zip Knit Pullover - Black<small class="meta">M · L · XL · 2XL</small></span><b>1250<small>EGP</small></b></div><div class="prow"><span class="n">Quarter Zip Knit Pullover - Slate Blue<small class="meta">M · L · XL · 2XL</small></span><b>1250<small>EGP</small></b></div><div class="prow"><span class="n">Classic V-Neck Knit Vest – Sage Green<small class="meta">M · L · XL · 2XL</small></span><b>1050<small>EGP</small></b></div><div class="prow"><span class="n">Knit Crewneck Pullover - Black<small class="meta">M · L · XL · 2XL</small></span><b>1250<small>EGP</small></b></div><div class="prow"><span class="n">Wool Buttoned Cardigan - Green<small class="meta">M · L · 2XL · 3XL</small></span><b>1650<small>EGP</small></b></div><div class="prow"><span class="n">Wool Buttoned Cardigan - Brown<small class="meta">M · L · XL · 2XL · 3XL</small></span><b>1250<small>EGP</small></b></div></div><div class="pgroup"><div class="pgroup__h"><b>جاكيتات</b><span>JACKET · 8</span></div><div class="prow"><span class="n">Textured Collared Zip Jacket - Light Beige<small class="meta">M · L · XL · 2XL</small></span><b>1450<small>EGP</small></b></div><div class="prow"><span class="n">Textured Collared Zip Jacket - Dark Sand<small class="meta">M · L · XL · 2XL</small></span><b>1450<small>EGP</small></b></div><div class="prow"><span class="n">Boxy Cropped Denim Jacket - Stonewash Blue<small class="meta">M · L · XL · 2XL</small></span><b>1250<small>EGP</small></b></div><div class="prow"><span class="n">Classic Denim Jacket - Dark Blue<small class="meta">M · L · XL · 2XL</small></span><b>1250<small>EGP</small></b></div><div class="prow"><span class="n">Classic Denim Jacket - Blue<small class="meta">M · L · XL · 2XL</small></span><b>1250<small>EGP</small></b></div><div class="prow"><span class="n">Full-Zip Textured Knit Jacket – Deep Blue<small class="meta">M · L · XL · 2XL</small></span><b>1250<small>EGP</small></b></div><div class="prow"><span class="n">Full-Zip Textured Knit Jacket – Black<small class="meta">M · L · XL · 2XL</small></span><b>1250<small>EGP</small></b></div><div class="prow"><span class="n">Full-Zip Textured Knit Jacket – Off-White<small class="meta">M · L · XL · 2XL</small></span><b>1250<small>EGP</small></b></div></div><div class="pgroup"><div class="pgroup__h"><b>بناطيل</b><span>PANTS · 10</span></div><div class="prow"><span class="n">Tailored Wide-Leg Pants - Black<small class="meta">M · L · XL · 2XL · 3XL</small></span><b>950<small>EGP</small></b></div><div class="prow"><span class="n">Tailored Wide-Leg Pants - Dark Grey<small class="meta">M · L · XL · 2XL · 3XL</small></span><b>950<small>EGP</small></b></div><div class="prow"><span class="n">Tailored Wide-Leg Pants - Beige<small class="meta">M · L · XL · 2XL · 3XL</small></span><b>950<small>EGP</small></b></div><div class="prow"><span class="n">Tailored Relaxed Fit Pants - Black<small class="meta">M · L · XL · 2XL · 3XL</small></span><b>950<small>EGP</small></b></div><div class="prow"><span class="n">Tailored Relaxed Fit Pants - Beige<small class="meta">M · L · XL · 2XL · 3XL</small></span><b>950<small>EGP</small></b></div><div class="prow"><span class="n">Tailored Relaxed Fit Pants - Dark Brown<small class="meta">M · L · XL · 2XL · 3XL</small></span><b>950<small>EGP</small></b></div><div class="prow"><span class="n">Tailored Relaxed Fit Pants - Grey<small class="meta">M · L · XL · 2XL · 3XL</small></span><b>950<small>EGP</small></b></div><div class="prow"><span class="n">Premium Textured Relaxed Fit Pants - Tobacco<small class="meta">M · L · XL · 2XL · 3XL</small></span><b>1150<small>EGP</small></b></div><div class="prow"><span class="n">Premium Textured Relaxed Fit Pants - Olive<small class="meta">M · L · XL · 2XL · 3XL</small></span><b>1150<small>EGP</small></b></div><div class="prow"><span class="n">Premium Textured Relaxed Fit Pants - Oatmeal<small class="meta">M · L · XL · 2XL · 3XL</small></span><b>1150<small>EGP</small></b></div></div><div class="pgroup"><div class="pgroup__h"><b>سويت بانت</b><span>SWEATPANTS · 2</span></div><div class="prow"><span class="n">Sweatpants Wide-Leg - Grey Chaine<small class="meta">M · L · XL · 2XL</small></span><b>830<small>EGP</small></b></div><div class="prow"><span class="n">Sweatpants Wide-Leg - Black<small class="meta">M · L · XL · 2XL</small></span><b>830<small>EGP</small></b></div></div><div class="pgroup"><div class="pgroup__h"><b>إكسسوارات</b><span>ACCESSORIES · 1</span></div><div class="prow"><span class="n">Western Silver-Tip Leather Belt - Black</span><b>920<small>EGP</small></b></div></div></div>
+      <p class="prices__note">الأسعار منقولة من الموقع الرسمي <a href="https://brandidol.store/" target="_blank" rel="noopener">brandidol.store</a> — آخر مراجعة 26 ديسمبر 2026. الأسعار بالجنيه المصري.</p>
+    </div>
+  </section>
   <section class="sec" id="look">
     <div class="wrap">
       <div class="sec__head">
@@ -174,14 +208,16 @@ h2{font-size:clamp(26px,4.6vw,44px);font-weight:900;letter-spacing:-.01em}
     <div class="wrap">
       <div class="sec__head">
         <h2>الأساسيات</h2>
-        <p>القطع اللي بتتكرر في اللوكس. الأسعار والمقاسات المتاحة على واتساب.</p>
+        <p>القطع اللي بتتكرر في اللوكس — بأسعارها المعلنة على الموقع.</p>
       </div>
       <div class="ess">
-        <div class="ess__row"><span>01</span><div><b>جاكيت شتوي<small>Winter jacket — لوك خارج البيت</small></b></div><i>اسأل على واتساب</i></div>
-        <div class="ess__row"><span>02</span><div><b>كارديجان / تريكو<small>Knit — طبقة تحت الجاكيت</small></b></div><i>اسأل على واتساب</i></div>
-        <div class="ess__row"><span>03</span><div><b>قميص دنيم<small>Denim shirt — تنسيق كاجوال شيك</small></b></div><i>اسأل على واتساب</i></div>
-        <div class="ess__row"><span>04</span><div><b>تيشيرت بيسك<small>Basic tee — أساس كل لوك</small></b></div><i>اسأل على واتساب</i></div>
-        <div class="ess__row"><span>05</span><div><b>بنطلون واسع<small>Wide leg — مع الجاكيت والقميص</small></b></div><i>اسأل على واتساب</i></div>
+        <div class="ess__row"><span>01</span><div><b>جاكيتات<small>Jacket — 8 قطع</small></b></div><i>من 1250 جنيه</i></div>
+        <div class="ess__row"><span>02</span><div><b>بلوفر وتريكو<small>Knitwear — 7 قطع</small></b></div><i>من 1050 جنيه</i></div>
+        <div class="ess__row"><span>03</span><div><b>قمصان<small>Shirt — 3 قطع</small></b></div><i>من 950 جنيه</i></div>
+        <div class="ess__row"><span>04</span><div><b>تيشيرت وبولو<small>T-shirt &amp; polo — 18 قطعة</small></b></div><i>من 380 جنيه</i></div>
+        <div class="ess__row"><span>05</span><div><b>بناطيل<small>Pants — 10 قطع</small></b></div><i>من 950 جنيه</i></div>
+        <div class="ess__row"><span>06</span><div><b>سويت بانت<small>Sweatpants — قطعتين</small></b></div><i>من 830 جنيه</i></div>
+        <div class="ess__row"><span>07</span><div><b>إكسسوارات<small>Accessories — قطعة واحدة</small></b></div><i>920 جنيه</i></div>
       </div>
     </div>
   </section>
@@ -191,7 +227,7 @@ h2{font-size:clamp(26px,4.6vw,44px);font-weight:900;letter-spacing:-.01em}
       <div class="sec__head"><h2>الطلب والشحن</h2></div>
       <div class="info">
         <div class="info__card"><b>01 · Order</b><h3>أونلاين</h3><p>البراند بيبيع أونلاين. ابعتلنا القطعة والمقاس على واتساب ونأكدلك المتاح.</p></div>
-        <div class="info__card"><b>02 · Sizes</b><h3>المقاسات</h3><p>المقاسات والأسعار مش منشورة على الحساب — اسأل على واتساب.</p></div>
+        <div class="info__card"><b>02 · Sizes</b><h3>المقاسات</h3><p>المقاسات من M لـ 3XL حسب القطعة، والأسعار كلها معلنة فوق.</p></div>
         <div class="info__card"><b>03 · Delivery</b><h3>التوصيل</h3><p>شحن لكل المحافظات — التكلفة والمدة تتأكد في المحادثة.</p></div>
       </div>
     </div>
@@ -201,7 +237,7 @@ h2{font-size:clamp(26px,4.6vw,44px);font-weight:900;letter-spacing:-.01em}
     <div class="wrap cta__in">
       <div>
         <h2>عايز لوك كامل؟</h2>
-        <p>ابعتلنا صورة اللوك اللي عاجبك من الحساب، وإحنا نقولك القطع والمقاسات والسعر.</p>
+        <p>ابعتلنا صورة اللوك اللي عاجبك من الحساب، وإحنا نأكدلك القطع والمقاسات المتاحة.</p>
       </div>
       <a class="btn btn--wa" href="https://wa.me/201010078864?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20Brand%20Idol%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%84%D9%88%D9%83%20%D9%85%D9%86%20%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%A8%20%E2%80%94%20%D8%A7%D9%84%D9%82%D8%B7%D8%B9%20%D9%88%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%B3%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1">واتساب 0101 007 8864</a>
     </div>
@@ -221,6 +257,7 @@ h2{font-size:clamp(26px,4.6vw,44px);font-weight:900;letter-spacing:-.01em}
     <div>
       <b style="font-size:12px;letter-spacing:.24em">MENU</b>
       <div class="foot__links" style="flex-direction:column;gap:8px">
+        <a href="#shop">الأسعار</a>
         <a href="#look">اللوك بوك</a>
         <a href="#ess">الأساسيات</a>
         <a href="#info">الطلب والشحن</a>
